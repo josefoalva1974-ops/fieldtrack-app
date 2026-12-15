@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15",
+  "version": "2026-12-15 a",
   "notas": [
     "Restaurar una copia o «Reemplazar todo» ya NO borra en el otro equipo los pines que allí sean más nuevos.",
     "Si cambias cosas distintas del mismo pin en el PC y en el iPad (por ejemplo la referencia en uno y una nota en otro), se conservan las dos.",
@@ -9,5 +9,5 @@
     "Los pines siguen creciendo al ampliar el plano y son algo más grandes en el iPad.",
     "La app guarda todo lo necesario para funcionar sin conexión (también Excel e informes) y comprueba que la versión nueva de OneDrive llega entera antes de instalarla."
   ],
-  "fecha": "2026-12-15T12:27:04.752Z"
+  "fecha": "2026-12-15T12:37:00.775Z"
 }

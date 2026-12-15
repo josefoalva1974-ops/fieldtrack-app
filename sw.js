@@ -69,7 +69,12 @@ self.addEventListener('install', (event) => {
       await c.put('./', pagina);
       await Promise.all(ESTATICOS.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => undefined)));
       const lista = await recursosDeLaVersion();
-      if (lista) await guardarRecursos(c, lista);
+      if (lista) {
+        if (self.registration.active) await guardarRecursos(c, lista);
+        // Primera vez en este equipo: si falla algún recurso no se pierde el modo sin
+        // conexión entero (la página ya está); lo que falte se guarda al usarlo.
+        else await guardarRecursos(c, lista).catch(() => undefined);
+      }
       // Primera instalación: entra ya. Si ya había otra versión, espera al «Actualizar».
       if (!self.registration.active) await self.skipWaiting();
     })(),
