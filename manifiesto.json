@@ -1,0 +1,22 @@
+{
+ "version": "2026-12-15",
+ "servidor": "df4a872eea9052f473d42f66e31d56f6ffb88c7f447b37f0e4a0e3fa5f94453f",
+ "archivos": {
+  "apple-touch-icon.png": "a93ea222376725289ad3cc84dd3cd9669da99239d4718074e1002b5d20359e91",
+  "assets/exportar-Dmva6jbl.js": "e7d8593181ca163a571b031abf07b519d2c10ba4e8e91cf3915c68253be9de11",
+  "assets/index-B4i0dU8x.css": "585a8b858dc78309ed3788f2582d82faba83338e36163ba9678f7d2f144708d6",
+  "assets/index-BZ2b2Rbp.js": "b93136e76e0f1d2966368d7c3ffe5ebba15e99433e1c245f561737d6210a789a",
+  "assets/pdf.worker.min-CIqJB0yW.mjs": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa",
+  "favicon-64.png": "60c548a57a44e2b165744272c820036aa8cb8bf6dfaa66832c6b41736468dd20",
+  "fieldtrack-fondo.jpg": "e06caecb23cd13e9f8e3de1748c94a08d4e9c0c8012bdb2f81a4a7567d047b82",
+  "icon-192.png": "e94ab220a65d0ddf174340561b2ed19563fe4c6493bc87233623c9b709eb161b",
+  "icon-512.png": "e6122fb4de005d6e9eec97f6e54aa5659399563b56553320530d5266ff48247e",
+  "icon-maskable-512.png": "1e99257fa24c7bf0c3f8f5df342e9e88432bb9711dcea5e4dfe5db54b3ee7198",
+  "icon.svg": "22a1839aec1a35a51b3bf836a93a3fd42df3b8c05593f9fb7bf5a6af128a9e72",
+  "index.html": "f7e8a7febe8899b32ae2382f395cfb9dc5876ec44a5fc03a055d79cb3b97cf2b",
+  "logo-fieldtrack.webp": "9399c96b45a069008802bd4c9cf360c6846321060ad8bd82ce27b3ad586f62a5",
+  "manifest.webmanifest": "67d3de478a30fc962c2b4be4236478ce2732322e5a1ef8950f09e95e698f0648",
+  "sw.js": "d4c0488fdaa661751655861f0722d3ce63317d0a97ef95490b4f8890ff4c31e5",
+  "version.json": "0bb2bad3b25f999491a3bd547bead450f2a7a1f45c1b6dd491a2762a6dd87f89"
+ }
+}
