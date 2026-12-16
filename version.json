@@ -1,13 +1,13 @@
 {
-  "version": "2026-12-15 a",
+  "version": "2026-12-16",
   "notas": [
-    "Restaurar una copia o «Reemplazar todo» ya NO borra en el otro equipo los pines que allí sean más nuevos.",
-    "Si cambias cosas distintas del mismo pin en el PC y en el iPad (por ejemplo la referencia en uno y una nota en otro), se conservan las dos.",
-    "Las copias automáticas ocupan mucho menos: cada PDF y cada foto se guarda una sola vez.",
-    "iPad en vertical: Zona, Subzona y Capas en una segunda fila, siempre a la vista. En el PC caben todas las capas y se ven las 5 fases del pin sin desplazar.",
-    "Informes: nuevo botón «Descargar informe» (con planos y fotos) para imprimirlo o mandarlo desde el iPad.",
-    "Los pines siguen creciendo al ampliar el plano y son algo más grandes en el iPad.",
-    "La app guarda todo lo necesario para funcionar sin conexión (también Excel e informes) y comprueba que la versión nueva de OneDrive llega entera antes de instalarla."
+    "Sincronización más segura: un cambio de una sola cosa del pin (por ejemplo una nota) ya no se puede quedar sin traer, ni perderse al pasar por un tercer equipo.",
+    "Los borrados que llegan de otro equipo conservan la hora en que se hicieron, y borrar, deshacer y volver a borrar cuenta desde el último borrado.",
+    "Restaurar una copia es una sola operación: si se cierra la app a mitad, no quedan pines apuntados como borrados.",
+    "Una copia interna a la que le falten sus PDF ya no se restaura (antes dejaba la obra sin planos).",
+    "Actualizar comprueba que la versión nueva llega entera y sin tocar (también en el iPad) antes de cambiar nada.",
+    "Informe de Incidencias descargado: los planos salen dentro del archivo y no se descarga hasta que están preparados."
   ],
-  "fecha": "2026-12-15T12:37:00.775Z"
+  "fecha": "2026-12-16T08:53:54.370Z",
+  "formato": 2
 }
