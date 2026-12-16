@@ -19,39 +19,65 @@
  * - Busca en caché sin mirar la cabecera Vary (C1): algunos servidores la ponen
  *   y entonces la página guardada no se encontraba sin conexión.
  * - Nunca guarda como recurso una página HTML (B4).
+ *
+ * Desde pci-v12 (2026-12-16, revisión Codex):
+ * - «Actualizar» exige el manifiesto y comprueba la huella (SHA-256) de la
+ *   página y de cada recurso: si algo no cuadra (red cortada, publicación a
+ *   medias) no se cambia nada y sigue la versión anterior.
+ * - Al activarse solo borra cachés propias (pci-…), no las de otras apps que
+ *   compartan la misma dirección web.
  */
-const VERSION = 'pci-v11';
+const VERSION = 'pci-v12';
 const CACHE_APP = `${VERSION}-app`;
 const OPC = { ignoreVary: true };
 const buscar = (req) => caches.match(req, OPC);
 
-/** Lista de recursos (assets/…) de la versión publicada, o null si no hay manifiesto. */
-async function recursosDeLaVersion() {
+/**
+ * Manifiesto de la versión publicada: { pagina: huella de index.html,
+ * recursos: Map(url de assets/… → huella) }. null si no se puede leer.
+ */
+async function manifiestoDeLaVersion() {
   try {
     const r = await fetch('./manifiesto.json', { cache: 'no-store' });
     if (!r.ok) return null;
     const m = await r.json();
-    return Object.keys(m.archivos || {}).filter((k) => k.startsWith('assets/')).map((k) => new URL(k, self.registration.scope).href);
+    const archivos = m.archivos || {};
+    const recursos = new Map(
+      Object.keys(archivos)
+        .filter((k) => k.startsWith('assets/'))
+        .map((k) => [new URL(k, self.registration.scope).href, archivos[k]]),
+    );
+    return { pagina: archivos['index.html'], recursos };
   } catch {
     return null;
   }
 }
 
-/** Guarda todos los recursos que falten. Si alguno falla, lanza (no se da la versión por buena). */
-async function guardarRecursos(c, lista) {
+async function huella(buf) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  return Array.from(h, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Guarda todos los recursos que falten, comprobando su huella. Si alguno falla
+ * o no cuadra, lanza (no se da la versión por buena).
+ */
+async function guardarRecursos(c, recursos) {
   await Promise.all(
-    lista.map(async (u) => {
+    [...recursos].map(async ([u, sha]) => {
       if (await c.match(u, OPC)) return;
       const r = await fetch(u, { cache: 'reload' });
       if (!r.ok || (r.headers.get('content-type') || '').includes('text/html')) throw new Error(`recurso ${u} ${r.status}`);
+      const datos = await r.clone().arrayBuffer();
+      if (sha && (await huella(datos)) !== sha) throw new Error(`recurso ${u} distinto del manifiesto`);
       await c.put(u, r);
     }),
   );
 }
 
 /** Quita de la caché los recursos que ya no son de esta versión. */
-async function limpiarRecursos(c, lista) {
-  const validos = new Set(lista);
+async function limpiarRecursos(c, recursos) {
+  const validos = new Set(recursos.keys());
   for (const req of await c.keys()) {
     if (new URL(req.url).pathname.includes('/assets/') && !validos.has(req.url)) await c.delete(req);
   }
@@ -68,12 +94,12 @@ self.addEventListener('install', (event) => {
       if (!pagina.ok) throw new Error(`página ${pagina.status}`);
       await c.put('./', pagina);
       await Promise.all(ESTATICOS.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => undefined)));
-      const lista = await recursosDeLaVersion();
-      if (lista) {
-        if (self.registration.active) await guardarRecursos(c, lista);
+      const m = await manifiestoDeLaVersion();
+      if (m) {
+        if (self.registration.active) await guardarRecursos(c, m.recursos);
         // Primera vez en este equipo: si falla algún recurso no se pierde el modo sin
         // conexión entero (la página ya está); lo que falte se guarda al usarlo.
-        else await guardarRecursos(c, lista).catch(() => undefined);
+        else await guardarRecursos(c, m.recursos).catch(() => undefined);
       }
       // Primera instalación: entra ya. Si ya había otra versión, espera al «Actualizar».
       if (!self.registration.active) await self.skipWaiting();
@@ -85,7 +111,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((claves) => Promise.all(claves.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
+      .then((claves) => Promise.all(claves.filter((k) => k.startsWith('pci-') && !k.startsWith(VERSION)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -117,11 +143,16 @@ self.addEventListener('message', (event) => {
         .then(async (r) => {
           if (!r.ok || !(r.headers.get('content-type') || '').includes('text/html')) throw new Error(String(r.status));
           const c = await caches.open(CACHE_APP);
+          // Sin manifiesto no se sabe qué recursos necesita la página: no se toca nada
+          const m = await manifiestoDeLaVersion();
+          if (!m) throw new Error('sin manifiesto');
+          // La página tiene que ser la del manifiesto (no una a medio publicar)
+          const datos = await r.clone().arrayBuffer();
+          if (m.pagina && (await huella(datos)) !== m.pagina) throw new Error('la página no coincide con el manifiesto');
           // Primero los recursos nuevos; la página solo cuando ya están todos
-          const lista = await recursosDeLaVersion();
-          if (lista) await guardarRecursos(c, lista);
+          await guardarRecursos(c, m.recursos);
           await c.put('./', r);
-          if (lista) await limpiarRecursos(c, lista);
+          await limpiarRecursos(c, m.recursos);
           responder({ ok: true });
         })
         .catch((e) => responder({ ok: false, error: String(e) })),
