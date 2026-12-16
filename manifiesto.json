@@ -1,11 +1,11 @@
 {
- "version": "2026-12-16",
+ "version": "2026-12-16 b",
  "servidor": "58284b728ce49f4a4bdbd6d33a38bc58b1a9ca050d5805d2cebc205872204dc4",
  "archivos": {
   "apple-touch-icon.png": "a93ea222376725289ad3cc84dd3cd9669da99239d4718074e1002b5d20359e91",
-  "assets/exportar-BKzKJkJ9.js": "787ba55d02931925f319755edf0978f36bef60e3643ec13e2e198ce1d885f2d8",
-  "assets/index-B0TCTryj.js": "81b5080a4591342f31ae0cae1298ad283f273271889ba8c6ae321e6aec1f3b78",
-  "assets/index-B4i0dU8x.css": "585a8b858dc78309ed3788f2582d82faba83338e36163ba9678f7d2f144708d6",
+  "assets/exportar-C_h7CdPz.js": "9ae5d70ece7cc6c7f4df7a05b58cf5d326b80b7e184bd5e2b8e903cebe8c21f8",
+  "assets/index-BkpCVyd-.css": "b145121609fbcccb543500ed3857176e6654e93d272b85fa575e8fedc975dcc0",
+  "assets/index-CNUDKosa.js": "a478fd96e54cdc1beabb95ffba64306cb9da24457536a960d3a0bf20fd9d7459",
   "assets/pdf.worker.min-CIqJB0yW.mjs": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa",
   "favicon-64.png": "60c548a57a44e2b165744272c820036aa8cb8bf6dfaa66832c6b41736468dd20",
   "fieldtrack-fondo.jpg": "e06caecb23cd13e9f8e3de1748c94a08d4e9c0c8012bdb2f81a4a7567d047b82",
@@ -13,10 +13,10 @@
   "icon-512.png": "e6122fb4de005d6e9eec97f6e54aa5659399563b56553320530d5266ff48247e",
   "icon-maskable-512.png": "1e99257fa24c7bf0c3f8f5df342e9e88432bb9711dcea5e4dfe5db54b3ee7198",
   "icon.svg": "22a1839aec1a35a51b3bf836a93a3fd42df3b8c05593f9fb7bf5a6af128a9e72",
-  "index.html": "21b3e53f045198dfbf5ccbe4900f8594aae3cd8f5e38cd675d05438677200d5f",
+  "index.html": "f172698e411e8824619127fd8fb0ea00da04b69d8742cec0fd8a58733540e9dd",
   "logo-fieldtrack.webp": "9399c96b45a069008802bd4c9cf360c6846321060ad8bd82ce27b3ad586f62a5",
   "manifest.webmanifest": "67d3de478a30fc962c2b4be4236478ce2732322e5a1ef8950f09e95e698f0648",
   "sw.js": "2f00e619ef9ad3092966cdff2407fa1ed9e246b297dbcfc6316c90ad732c6df7",
-  "version.json": "68ed5c5e059a6fa4d0c6f015964db348f54c2e453a78baddbdd361ec1735558e"
+  "version.json": "ecf15042f611137084c6ae5d418ec938e4f6cf97e227b02f26c50fbc7a4380a2"
  }
 }
