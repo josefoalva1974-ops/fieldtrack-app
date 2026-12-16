@@ -1,13 +1,13 @@
 {
-  "version": "2026-12-16",
+  "version": "2026-12-16 b",
   "notas": [
-    "Sincronización más segura: un cambio de una sola cosa del pin (por ejemplo una nota) ya no se puede quedar sin traer, ni perderse al pasar por un tercer equipo.",
-    "Los borrados que llegan de otro equipo conservan la hora en que se hicieron, y borrar, deshacer y volver a borrar cuenta desde el último borrado.",
-    "Restaurar una copia es una sola operación: si se cierra la app a mitad, no quedan pines apuntados como borrados.",
-    "Una copia interna a la que le falten sus PDF ya no se restaura (antes dejaba la obra sin planos).",
-    "Actualizar comprueba que la versión nueva llega entera y sin tocar (también en el iPad) antes de cambiar nada.",
-    "Informe de Incidencias descargado: los planos salen dentro del archivo y no se descarga hasta que están preparados."
+    "iPad: pantalla de campo nueva. El plano ocupa toda la pantalla y los menús flotan encima sin taparse entre sí.",
+    "iPad: al tocar un pin sale una barra abajo con sus 5 fases, el botón amarillo grande de «Foto», Incidencia y Bloqueo. Tocando la referencia se abre la ficha completa.",
+    "iPad: herramientas a la izquierda (Seleccionar, Añadir pin, Múltiple, Deshacer). Se pueden mover arrastrando el asa de arriba.",
+    "iPad: pellizcar o arrastrar el plano ya no pone pines sin querer.",
+    "El logo de FieldTrack se ve siempre, también en el iPad en vertical y en el PC.",
+    "Si prefieres la pantalla de antes en el iPad: Más › «Usar la pantalla de oficina (PC)». Solo cambia cómo se ve; los datos no cambian."
   ],
-  "fecha": "2026-12-16T08:53:54.370Z",
+  "fecha": "2026-12-16T09:43:39.599Z",
   "formato": 2
 }
