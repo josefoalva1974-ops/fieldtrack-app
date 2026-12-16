@@ -1,9 +1,13 @@
 {
-  "version": "2026-12-02 b",
+  "version": "2026-12-15 a",
   "notas": [
-    "Carpeta de OneDrive (Más › Carpeta de OneDrive): el PC y el iPad dejan ahí sus datos y, al abrir, cada uno pregunta si traer los cambios del otro.",
-    "Lo borrado en un equipo también se borra en el otro al traer los cambios (si allí no se ha tocado después).",
-    "Las versiones nuevas llegan por la carpeta de OneDrive (PC) o por la web (iPad) y FieldTrack pregunta antes de actualizar."
+    "Restaurar una copia o «Reemplazar todo» ya NO borra en el otro equipo los pines que allí sean más nuevos.",
+    "Si cambias cosas distintas del mismo pin en el PC y en el iPad (por ejemplo la referencia en uno y una nota en otro), se conservan las dos.",
+    "Las copias automáticas ocupan mucho menos: cada PDF y cada foto se guarda una sola vez.",
+    "iPad en vertical: Zona, Subzona y Capas en una segunda fila, siempre a la vista. En el PC caben todas las capas y se ven las 5 fases del pin sin desplazar.",
+    "Informes: nuevo botón «Descargar informe» (con planos y fotos) para imprimirlo o mandarlo desde el iPad.",
+    "Los pines siguen creciendo al ampliar el plano y son algo más grandes en el iPad.",
+    "La app guarda todo lo necesario para funcionar sin conexión (también Excel e informes) y comprueba que la versión nueva de OneDrive llega entera antes de instalarla."
   ],
-  "fecha": "2026-12-03T09:28:27.492Z"
+  "fecha": "2026-12-15T12:37:00.775Z"
 }
